@@ -1,0 +1,102 @@
+@using Pronia.ViewModels
+@model List<BasketItemVM>
+
+<main class="main-content">
+    
+    <div
+        class="breadcrumb-area breadcrumb-height"
+        data-bg-image="@(Model.Count > 0 ? Url.Content("~/" + Model[0].ImagePath) : Url.Content("~/assets/images/breadcrumb/bg/1-1-1919x388.jpg"))"
+    >
+        <div class="container h-100">
+            <div class="row h-100">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-item">
+                        <h2 class="breadcrumb-heading">Wishlist Page</h2>
+                        <ul>
+                            <li>
+                                <a asp-controller="Shop" asp-action="Index">Home</a>
+                            </li>
+                            <li>Wishlist</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wishlist-area section-space-y-axis-100">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        <form action="javascript:void(0)">
+                            <div class="table-content table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="product_remove">remove</th>
+                                            <th class="product-thumbnail">images</th>
+                                            <th class="cart-product-name">Product</th>
+                                            <th class="product-price">Unit Price</th>
+                                            <th class="product-stock-status">Quantity</th>
+                                            <th class="cart_btn">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td class="product_remove">
+                                                    <a href="#">
+                                                        <i
+                                                            class="pe-7s-close"
+                                                            data-tippy="Remove"
+                                                            data-tippy-inertia="true"
+                                                            data-tippy-animation="shift-away"
+                                                            data-tippy-delay="50"
+                                                            data-tippy-arrow="true"
+                                                            data-tippy-theme="sharpborder"
+                                                        ></i>
+                                                    </a>
+                                                </td>
+                                                <td class="product-thumbnail">
+                                                    <a asp-controller="Shop" asp-action="Details" asp-route-id="@item.Id">
+                                                        <img
+                                                            src="~/@item.ImagePath"
+                                                            alt="@item.Name"
+                                                            style="width: 112px; height: auto;"
+                                                        />
+                                                    </a>
+                                                </td>
+                                                <td class="product-name">
+                                                    <a asp-controller="Shop" asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                                                </td>
+                                                <td class="product-price">
+                                                    <span class="amount">$@item.Price.ToString("F2")</span>
+                                                </td>
+                                                <td class="product-stock-status">
+                                                    <span class="in-stock">x @item.Count</span>
+                                                </td>
+                                                <td class="cart_btn">
+                                                    <span class="amount">$@((item.Price * item.Count).ToString("F2"))</span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="text-center">
+                            <h3>Your wishlist is empty</h3>
+                            <a asp-controller="Shop" asp-action="Index" class="btn btn-custom-size lg-size btn-pronia-primary">Go to Shop</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
